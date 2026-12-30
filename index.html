@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>KhetiIQ — Crop Profit Intelligence</title><meta name="description" content="AI-powered crop profit intelligence for Telangana farmers.">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#2e5e2a">
-<link rel="stylesheet" href="style.css?v=1"></head><body>
+<link rel="stylesheet" href="style.css?v=2"></head><body>
 <header><div class="brand"><span class="logo">🌾</span><div><h1>KhetiIQ</h1><p data-i="tag">Farm-level crop profit intelligence — before you plant</p></div></div>
 <div class="head-actions"><select id="lang" aria-label="Language"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select>
 <button id="installBtn" class="ghost" hidden>Install App</button></div></header>
-<div class="alert">⚠️ <b>Honest limit:</b> Crop, cost &amp; price data in this version is <b>illustrative demo data</b> for Telangana pilot testing — not validated agronomic advice and not a profit guarantee. Verify with local KVK / agriculture officer / PJTSAU expert before planting. Weather is live from Open-Meteo.</div>
+<div class="alert">🌾 <b>Real sourced data:</b> Prices = Govt of India <b>MSP Kharif 2026-27</b> (CCEA/PIB, 30 Sep 2026) where MSP exists • Weather = <b>live Open-Meteo</b> for your GPS location • Soil estimate = <b>ISRIC SoilGrids</b> (modelled, not a lab test) • Mandi prices = <b>data.gov.in / Agmarknet</b> daily dataset (free API key needed, Market tab). Yield &amp; cost are <b>planning assumptions you must edit</b> for your farm — profit is never guaranteed. Verify with KVK / agriculture officer before planting.</div>
 <nav id="tabs"></nav>
 <main>
 <section class="tab active" id="tab-home">
@@ -26,9 +26,14 @@
 <div class="form" id="soilForm"></div><button class="primary" onclick="saveFarm();analyse()">Save &amp; Analyse</button>
 <div id="soilAdvice"></div></div></section>
 
-<section class="tab" id="tab-climate"><h2>🌦️ Climate Outlook</h2><div class="panel">
+<section class="tab" id="tab-climate"><h2>🌦️ Climate Outlook — Live</h2><div class="panel">
+<button class="primary big" onclick="geoWeather()">📍 Use My Current GPS Location</button>
+<p>Browser will ask location permission. Coordinates go to Open-Meteo (weather), BigDataCloud (place name) and ISRIC SoilGrids (soil estimate). A Google Maps link for the same point is shown — Google Places search needs a paid Google API key, so place search below uses Open-Meteo Geocoding (free, no key).</p>
+<div id="locBox"><p>No GPS location fetched yet.</p></div>
+<div class="form"><label>Search place / village <input id="placeQ" placeholder="e.g. Mamidipally, Asifabad"></label></div>
+<button class="ghost" onclick="searchPlace()">🔎 Search Place</button>
 <label>District <select id="district"></select></label> <button class="primary" onclick="loadWeather()">Get Live Weather</button>
-<button class="ghost" onclick="geoWeather()">📍 Use My Location</button><div id="weather"><p>Live forecast from Open-Meteo (free, no key).</p></div></div></section>
+<div id="weather"><p>Live current weather + 7-day forecast from Open-Meteo (free, no key).</p></div></div></section>
 
 <section class="tab" id="tab-planner"><h2>🤖 AI Crop Planner &amp; Profit Calculator</h2>
 <div class="panel form" id="planForm"></div>
@@ -39,11 +44,15 @@
 <button class="primary" onclick="analyse();renderPortfolio()">Generate Plans A–D</button><div id="portfolio"></div></section>
 
 <section class="tab" id="tab-market"><h2>🏪 Market &amp; Buyers</h2><div class="panel">
-<p>Demo mandi prices (edit with today's real price). Mandi price ≠ farm-gate price — transport &amp; commission deducted in profit calc.</p>
+<p><b>Real mandi prices:</b> Government of India daily mandi dataset (Agmarknet via data.gov.in, resource 9ef84268-d588-465a-a308-a864a43d0070, updated once daily). It needs your own free data.gov.in API key — paste it below (stored only in this browser, never in code). Without a key, MSP 2026-27 reference prices are used where MSP exists. Mandi price ≠ farm-gate price — transport deducted in profit calc.</p>
+<div class="form"><label>data.gov.in API key <input id="mandiKey" type="password" placeholder="Paste your free key"></label>
+<label>State <input id="mandiState" value="Telangana"></label></div>
+<button class="primary" onclick="fetchMandi()">Fetch Today's Mandi Prices</button> <span id="mandiMsg"></span>
+<div id="mandiResults"></div>
 <div id="marketTable"></div>
 <div class="form"><label>Nearest mandi <input id="mandi" value="Asifabad"></label><label>Distance km <input id="dist" type="number" value="18"></label>
 <label>Transport ₹/quintal/km <input id="transRate" type="number" value="4"></label></div>
-<h3>Buyer leads (unverified demo)</h3><ul><li>Local FPO collection centre — quantity/quality to confirm</li><li>Mandi commission agent — price on arrival day</li><li>Processor/wholesaler — only with written terms</li></ul>
+<h3>Buyer routes to verify yourself</h3><ul><li>Local FPO collection centre — quantity/quality to confirm</li><li>Mandi commission agent — price on arrival day</li><li>Processor/wholesaler — only with written terms</li></ul>
 <p class="warn">A buyer lead is not a confirmed order. Never plant perishables without a real buyer route.</p></div></section>
 
 <section class="tab" id="tab-calendar"><h2>📅 Crop Calendar &amp; Workload</h2><div class="panel form">
@@ -72,7 +81,14 @@
 <li>Missing/stale data is flagged; confidence drops.</li><li>Your data stays in this browser (localStorage) in this version — no server account yet.</li></ul>
 <h3>Flag a recommendation for expert review</h3><textarea id="expertNote" rows="3" style="width:100%" placeholder="What looks wrong?"></textarea>
 <button class="primary" onclick="flagExpert()">Save Flag</button> <span id="expertMsg"></span>
+<h3>📚 Data sources &amp; dates (checked 31 Dec 2026)</h3><ul>
+<li><b>MSP Kharif 2026-27</b> — Cabinet Committee on Economic Affairs / PIB release, 30 Sep 2026: Paddy ₹2,441/q, Maize ₹2,410, Tur ₹8,450, Soybean ₹5,708, Groundnut ₹7,517, Cotton (medium) ₹8,267, Jowar ₹4,023. Gram ₹5,875/q (Rabi 2026-27). MSP is a support price, not a guaranteed sale price for every farmer.</li>
+<li><b>Weather</b> — Open-Meteo forecast API (api.open-meteo.com), live current + 7-day, no key. Forecast, not IMD seasonal outlook.</li>
+<li><b>Place name</b> — BigDataCloud reverse-geocode-client (free, no key) from your GPS coordinates; place search via Open-Meteo Geocoding.</li>
+<li><b>Soil estimate</b> — ISRIC SoilGrids v2.0 (rest.isric.org), 250m modelled pH / organic carbon / texture. NOT a soil lab test.</li>
+<li><b>Mandi prices</b> — data.gov.in Agmarknet daily dataset, resource 9ef84268-d588-465a-a308-a864a43d0070, Ministry of Agriculture &amp; Farmers Welfare; daily, needs free API key.</li>
+<li><b>Yield, labour, cost breakup</b> — planning assumptions in the app, editable via Market prices; replace with your actual local costs. No source claims these are your farm's real figures.</li></ul>
 <h3>Roadmap (from PDF)</h3><p>Discovery → Foundation → Decision MVP → Optimisation → Pilot → Intelligence (ML/voice) → Expansion district-by-district after validation.</p></div></section>
 </main>
-<footer>KhetiIQ pilot • Telangana-first • Data: demo crop catalogue + live Open-Meteo weather • Validate locally before planting.</footer>
-<script src="script.js?v=1"></script></body></html>
+<footer>KhetiIQ pilot • Telangana-first • Data: MSP 2026-27 (CCEA/PIB) + live Open-Meteo weather + ISRIC SoilGrids + Agmarknet/data.gov.in mandi (with your key) • Validate locally before planting.</footer>
+<script src="script.js?v=2"></script></body></html>
