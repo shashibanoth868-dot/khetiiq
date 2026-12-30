@@ -13,3 +13,10 @@ Telangana-first web app per project PDF: farm/plot profile, soil entry, live wea
 ## Run
 Open index.html or serve: `python3 -m http.server 8000`
 Live: https://shashibanoth868-dot.github.io/khetiiq/
+
+## Installable app + backend + Android
+- **PWA (installable)**: manifest with 192/512/maskable PNG icons, standalone display, service worker offline shell (live APIs never cached), install prompt button, iOS apple-touch-icon. Install: open live URL in Chrome Android → ⋮ → Install app / Add to Home screen; iPhone Safari → Share → Add to Home Screen.
+- **Backend API** (Vercel serverless, `api/`): `/api/health`, `/api/sources`, `/api/weather?lat=&lon=`, `/api/soil?lat=&lon=`, `/api/mandi?state=Telangana` (server key via `DATA_GOV_API_KEY` env), `GET/POST /api/farms`, `GET/POST /api/outcomes`. Frontend auto-posts farm/outcome saves and shows backend status.
+- **Database**: set `DATABASE_URL` (Neon Postgres via Vercel integration) → permanent `khetiiq_records` table via @neondatabase/serverless. Without it, API uses in-memory storage that resets on cold start (health endpoint says so honestly).
+- **Data pipeline**: `python3 scripts/collect_data.py [lat] [lon]` (env `DATA_GOV_API_KEY` for mandi) → `data/weather|soil|place|mandi|msp.json` with source+fetched_at. Run daily via cron/GitHub Actions on your machine.
+- **Android app**: Capacitor config included (`capacitor.config.json`, appId in.khetiiq.app): `npm i && npx cap add android && npx cap sync && npx cap open android` (needs Android Studio/JDK — not available in this VM, APK not built here). TWA alternative: `twa-manifest.json` for Bubblewrap once live domain is final (needs JDK/Android SDK + Play signing).

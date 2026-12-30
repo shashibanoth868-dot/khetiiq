@@ -1,0 +1,20 @@
+{
+ "name": "khetiiq",
+ "version": "1.0.0",
+ "private": true,
+ "scripts": {
+  "dev": "npx serve .",
+  "collect-data": "python3 scripts/collect_data.py",
+  "android:sync": "npx cap sync android",
+  "android:open": "npx cap open android"
+ },
+ "dependencies": {
+  "@neondatabase/serverless": "^1.0.0"
+ },
+ "devDependencies": {
+  "@capacitor/core": "^6.0.0",
+  "@capacitor/cli": "^6.0.0",
+  "@capacitor/android": "^6.0.0",
+  "@capacitor/geolocation": "^6.0.0"
+ }
+}

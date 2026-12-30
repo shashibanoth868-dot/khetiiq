@@ -1,0 +1,13 @@
+{
+ "packageId": "in.khetiiq.app",
+ "host": "khetiiq.vercel.app",
+ "name": "KhetiIQ",
+ "launcherName": "KhetiIQ",
+ "display": "standalone",
+ "themeColor": "#2e5e2a",
+ "backgroundColor": "#f6f1e3",
+ "startUrl": "/",
+ "iconUrl": "https://khetiiq.vercel.app/icon-512.png",
+ "maskableIconUrl": "https://khetiiq.vercel.app/icon-maskable-512.png",
+ "note": "Bubblewrap TWA config \u2014 update host after final domain; needs Android SDK/JDK to build AAB"
+}

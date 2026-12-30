@@ -1,0 +1,104 @@
+{
+ "source": "BigDataCloud reverse geocode",
+ "fetched_at": "2026-12-30T18:55:11.294468+00:00",
+ "lat": "19.36",
+ "lon": "79.28",
+ "data": {
+  "latitude": 19.36,
+  "lookupSource": "coordinates",
+  "longitude": 79.28,
+  "localityLanguageRequested": "en",
+  "continent": "Asia",
+  "continentCode": "AS",
+  "countryName": "India",
+  "countryCode": "IN",
+  "principalSubdivision": "Telangana",
+  "principalSubdivisionCode": "IN-TS",
+  "city": "Asifabad",
+  "locality": "Asifabad",
+  "postcode": "504293",
+  "plusCode": "7JFX976J+22",
+  "localityInfo": {
+   "administrative": [
+    {
+     "name": "India",
+     "description": "country in South Asia",
+     "isoName": "India",
+     "order": 5,
+     "adminLevel": 2,
+     "isoCode": "IN",
+     "wikidataId": "Q668",
+     "geonameId": 1269750
+    },
+    {
+     "name": "Telangana",
+     "description": "state in southern India",
+     "isoName": "Telangana",
+     "order": 8,
+     "adminLevel": 4,
+     "isoCode": "IN-TS",
+     "wikidataId": "Q677037",
+     "geonameId": 1254788
+    },
+    {
+     "name": "Kumaram Bheem Asifabad district",
+     "description": "district of Telangana, India",
+     "order": 9,
+     "adminLevel": 5,
+     "wikidataId": "Q28170184"
+    },
+    {
+     "name": "Asifabad",
+     "description": "census town in Asifabad mandal of Komaram Bheem district, Telangana, India",
+     "order": 10,
+     "adminLevel": 6,
+     "wikidataId": "Q589709",
+     "geonameId": 1278282
+    },
+    {
+     "name": "Asifabad  mandal",
+     "description": "mandal in Telangana, India",
+     "order": 11,
+     "adminLevel": 6,
+     "wikidataId": "Q15690158"
+    }
+   ],
+   "informative": [
+    {
+     "name": "Asia",
+     "description": "part of terrestrial continent, mainly in the northeastern quadrant",
+     "isoName": "Asia",
+     "order": 1,
+     "isoCode": "AS",
+     "wikidataId": "Q48",
+     "geonameId": 6255147
+    },
+    {
+     "name": "504293",
+     "description": "postal code",
+     "order": 2
+    },
+    {
+     "name": "Asia/Kolkata",
+     "description": "time zone",
+     "order": 3
+    },
+    {
+     "name": "Indian subcontinent",
+     "description": "physiographical region in South Asia",
+     "order": 4,
+     "wikidataId": "Q60140",
+     "geonameId": 6269134
+    },
+    {
+     "name": "Godavari river basin",
+     "order": 6
+    },
+    {
+     "name": "South Central Railway",
+     "order": 7
+    }
+   ]
+  }
+ }
+}

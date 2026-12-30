@@ -1,1 +1,51 @@
-{"name":"KhetiIQ","short_name":"KhetiIQ","start_url":".","display":"standalone","background_color":"#f6f1e3","theme_color":"#2e5e2a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+ "name": "KhetiIQ \u2014 Crop Profit Intelligence",
+ "short_name": "KhetiIQ",
+ "description": "Telangana-first crop profit intelligence: GPS location, live weather, soil estimate, MSP/mandi prices, profit scenarios.",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f6f1e3",
+ "theme_color": "#2e5e2a",
+ "lang": "en-IN",
+ "categories": [
+  "productivity",
+  "utilities"
+ ],
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Crop Planner",
+   "url": "./#planner"
+  },
+  {
+   "name": "Live Weather & GPS",
+   "url": "./#climate"
+  },
+  {
+   "name": "Market Prices",
+   "url": "./#market"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "appId": "in.khetiiq.app",
+ "appName": "KhetiIQ",
+ "webDir": ".",
+ "server": {
+  "androidScheme": "https"
+ },
+ "plugins": {
+  "Geolocation": {}
+ }
+}

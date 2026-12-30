@@ -1,0 +1,109 @@
+{
+ "source": "ISRIC SoilGrids v2.0 modelled 250m (not lab test)",
+ "fetched_at": "2026-12-30T18:55:11.294468+00:00",
+ "lat": "19.36",
+ "lon": "79.28",
+ "data": {
+  "type": "Feature",
+  "geometry": {
+   "type": "Point",
+   "coordinates": [
+    79.28,
+    19.36
+   ]
+  },
+  "properties": {
+   "layers": [
+    {
+     "name": "clay",
+     "unit_measure": {
+      "d_factor": 10,
+      "mapped_units": "g/kg",
+      "target_units": "%",
+      "uncertainty_unit": ""
+     },
+     "depths": [
+      {
+       "range": {
+        "top_depth": 0,
+        "bottom_depth": 5,
+        "unit_depth": "cm"
+       },
+       "label": "0-5cm",
+       "values": {
+        "mean": 390
+       }
+      }
+     ]
+    },
+    {
+     "name": "phh2o",
+     "unit_measure": {
+      "d_factor": 10,
+      "mapped_units": "pH*10",
+      "target_units": "-",
+      "uncertainty_unit": ""
+     },
+     "depths": [
+      {
+       "range": {
+        "top_depth": 0,
+        "bottom_depth": 5,
+        "unit_depth": "cm"
+       },
+       "label": "0-5cm",
+       "values": {
+        "mean": 74
+       }
+      }
+     ]
+    },
+    {
+     "name": "sand",
+     "unit_measure": {
+      "d_factor": 10,
+      "mapped_units": "g/kg",
+      "target_units": "%",
+      "uncertainty_unit": ""
+     },
+     "depths": [
+      {
+       "range": {
+        "top_depth": 0,
+        "bottom_depth": 5,
+        "unit_depth": "cm"
+       },
+       "label": "0-5cm",
+       "values": {
+        "mean": 220
+       }
+      }
+     ]
+    },
+    {
+     "name": "soc",
+     "unit_measure": {
+      "d_factor": 10,
+      "mapped_units": "dg/kg",
+      "target_units": "g/kg",
+      "uncertainty_unit": ""
+     },
+     "depths": [
+      {
+       "range": {
+        "top_depth": 0,
+        "bottom_depth": 5,
+        "unit_depth": "cm"
+       },
+       "label": "0-5cm",
+       "values": {
+        "mean": 120
+       }
+      }
+     ]
+    }
+   ]
+  },
+  "query_time_s": 0.3072810173034668
+ }
+}

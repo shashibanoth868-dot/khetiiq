@@ -49,7 +49,11 @@ function readForms(){const v=id=>$(id)?$(id).value:'',n=id=>parseFloat(v(id))||0
  if($('s_ph'))state.soil={ph:n('s_ph'),ec:n('s_ec'),oc:n('s_oc'),n:n('s_n'),p:n('s_p'),k:n('s_k'),texture:v('s_texture'),depth:n('s_depth'),drainage:v('s_drainage'),testDate:v('s_date'),lab:v('s_lab')};
  if($('p_season')){state.plan.season=v('p_season');state.farm.acres=n('p_acres')||state.farm.acres;state.farm.budget=n('p_budget');state.farm.labour=n('p_labour');state.farm.water=v('p_water')}
  save()}
-function saveFarm(){readForms();renderForms();$('farmMsg').textContent='✅ Saved in this browser';soilAdvice()}
+function saveFarm(){readForms();renderForms();$('farmMsg').textContent='✅ Saved in this browser';soilAdvice();apiPost('/api/farms',{farm:state.farm,soil:state.soil})}
+async function apiPost(path,data){try{const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(r.ok){const j=await r.json();console.log('KhetiIQ API saved',path,j.storage||'')}}catch(e){/* offline / GitHub Pages: localStorage only */}}
+async function checkApi(){try{const r=await fetch('/api/health');if(!r.ok)throw 0;const j=await r.json();
+ $('apiStatus').textContent='🟢 Backend live';$('apiStatus').title=j.database+' | Mandi key on server: '+(j.mandiKeyConfigured?'yes':'no')}
+ catch(e){$('apiStatus').textContent='⚪ Offline/local mode'}}
 function renderPlots(){$('plots').innerHTML=state.plots.map((p,i)=>`<p>${p.name}: <input type="number" step="0.1" value="${p.acres}" onchange="state.plots[${i}].acres=parseFloat(this.value)||0;save()"> acres</p>`).join('')}
 function addPlot(){state.plots.push({name:'Plot '+(state.plots.length+1),acres:1});save();renderPlots()}
 function soilAdvice(){const s=state.soil;let a=[];if(s.ph<5.5)a.push('Acidic soil — lime only on expert advice.');if(s.ph>8)a.push('Alkaline soil — gypsum only on expert advice.');if(s.oc<0.5)a.push('Low organic carbon — add FYM/compost.');if(s.ec>2)a.push('High EC / salinity risk.');if(!s.testDate)a.push('⚠️ No soil test date — confidence low, get lab test.');
@@ -96,8 +100,9 @@ const MANDI_MAP={'Paddy':'Paddy (Rice)','Cotton':'Cotton','Maize':'Maize','Arhar
 async function fetchMandi(){const key=$('mandiKey').value.trim(),st=$('mandiState').value.trim()||'Telangana';
  if(!key){$('mandiMsg').textContent='⚠️ Paste your free data.gov.in API key first (register at data.gov.in). No fake prices shown.';return}
  localStorage.setItem('khetiiq-mandi-key',key);$('mandiMsg').textContent='Fetching Agmarknet daily prices…';
- try{const u='https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key='+encodeURIComponent(key)+'&format=json&limit=1000&filters[state]='+encodeURIComponent(st);
-  const j=await(await fetch(u)).json(),recs=j.records||[];
+ try{let j;try{j=await(await fetch('/api/mandi?state='+encodeURIComponent(st)+'&key='+encodeURIComponent(key))).json()}catch(e){j={}}
+  if(!j.records){const u='https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?api-key='+encodeURIComponent(key)+'&format=json&limit=1000&filters[state]='+encodeURIComponent(st);j=await(await fetch(u)).json()}
+  const recs=j.records||[];
   if(!recs.length){$('mandiMsg').textContent='No records returned for '+st+' today — check key/state spelling.';return}
   const rows=recs.filter(r=>MANDI_MAP[r.commodity]).slice(0,60);
   $('mandiMsg').textContent='✅ '+recs.length+' records, source data.gov.in/Agmarknet, fetched '+new Date().toLocaleString('en-IN');
@@ -156,7 +161,7 @@ function askVoice(){const q=$('voiceQ').value.toLowerCase();if(!lastResults.leng
 function startListening(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){alert('Voice recognition not supported in this browser');return}
  const r=new R();r.lang='te-IN';r.onresult=e=>{$('voiceQ').value=e.results[0][0].transcript;askVoice()};r.start()}
 function addOutcome(){const cost=parseFloat($('t_cost').value)||0,qty=parseFloat($('t_qty').value)||0,price=parseFloat($('t_price').value)||0;
- state.outcomes.push({crop:$('t_crop').value,acres:$('t_acres').value,cost,qty,price,buyer:$('t_buyer').value,net:qty*price-cost,date:new Date().toISOString().slice(0,10)});save();renderOutcomes()}
+ const _o={crop:$('t_crop').value,acres:$('t_acres').value,cost,qty,price,buyer:$('t_buyer').value,net:qty*price-cost,date:new Date().toISOString().slice(0,10)};state.outcomes.push(_o);save();renderOutcomes();apiPost('/api/outcomes',_o)}
 function renderOutcomes(){$('outcomes').innerHTML=state.outcomes.length?'<div class="panel"><table><tr><th>Date</th><th>Crop</th><th>Cost</th><th>Sale</th><th>Actual net</th></tr>'+state.outcomes.map(o=>`<tr><td>${o.date}</td><td>${o.crop}</td><td>${fmt(o.cost)}</td><td>${o.qty}q × ${fmt(o.price)}</td><td><b>${fmt(o.net)}</b></td></tr>`).join('')+'</table><p>Compare with forecast to improve local data (with your consent).</p></div>':'<p>No outcomes yet.</p>'}
 function exportJSON(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({state,results:lastResults.map(r=>({crop:r.c.name,net:r.out.expected.net,eligible:r.eligible}))},null,2)],{type:'application/json'}));a.download='khetiiq-report.json';a.click()}
 function shareReport(){navigator.share?navigator.share({title:'KhetiIQ Report',text:reportText()}):alert(reportText())}
@@ -167,4 +172,4 @@ $('lang').onchange=e=>{const d=I18N[e.target.value];document.querySelectorAll('[
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').hidden=false});
 $('installBtn').onclick=()=>deferred?.prompt();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-renderForms();analyse();go('home');
+renderForms();analyse();go('home');checkApi();if(location.hash)go(location.hash.slice(1));

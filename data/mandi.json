@@ -1,0 +1,7 @@
+{
+ "source": "data.gov.in Agmarknet daily dataset",
+ "fetched_at": "2026-12-30T18:55:11.294468+00:00",
+ "data": {
+  "skipped": "DATA_GOV_API_KEY not set \u2014 get free key at data.gov.in; no prices faked"
+ }
+}
